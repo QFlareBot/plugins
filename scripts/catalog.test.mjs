@@ -16,6 +16,7 @@ describe('checkEntry', () => {
 
   it('内置插件和框架组件的名字保留，去掉的演示插件名可以登记', () => {
     assert.match(checkEntry('t2i.json', { repo: 'me/x' })[0], /保留名/)
+    assert.match(checkEntry('help.json', { repo: 'me/x' })[0], /保留名/)
     assert.match(checkEntry('qflarebot.json', { repo: 'me/x' })[0], /保留名/)
     assert.deepEqual(checkEntry('multi_reply.json', { repo: 'me/x' }), [])
   })
